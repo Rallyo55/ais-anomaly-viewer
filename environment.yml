@@ -1,0 +1,18 @@
+name: ais-viewer
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - pandas>=2.1
+  - pyarrow
+  - geopandas
+  - shapely
+  - scikit-learn
+  - jupyterlab
+  - matplotlib
+  - pip:
+      - movingpandas
+      - plotly
+      - streamlit
+      - pydeck

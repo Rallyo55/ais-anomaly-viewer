@@ -1,0 +1,20 @@
+# data is too large for git
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+*.csv
+*.zip
+*.parquet
+
+# python / jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.env
+.venv/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
