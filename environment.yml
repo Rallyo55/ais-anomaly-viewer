@@ -10,7 +10,7 @@ dependencies:
   - shapely
   - scikit-learn
   - jupyterlab
-  - matplotlib
+  - matplotlib-base
   - pip:
       - movingpandas
       - plotly
