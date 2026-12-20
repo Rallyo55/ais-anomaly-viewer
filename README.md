@@ -5,12 +5,8 @@ from public AIS data, and let an analyst inspect ranked anomalous voyages on a m
 
 **Status:** Week 1 (problem framing and setup)
 
-## Team
-| Name | Role | Owns |
-|---|---|---|
-| TODO | Data | Acquisition, cleaning, data dictionary |
-| TODO | Analysis | Gap / loiter / deviation detectors, scoring |
-| TODO | Viz / UX | Map, timeline, ranked list, usability tests |
+## Author
+Ram Prajeet: solo project (data, analysis, visualization, evaluation)
 
 ## Quick start
 ```bash
