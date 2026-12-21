@@ -44,6 +44,21 @@ ranks them, and shows *why* each one was flagged.
 | Course deviation | Heading change > **TODO**° in < **TODO** min, or long time outside normal lanes | Lanes learned via DBSCAN |
 | Impossible jump (bonus) | Implied speed between points > 50 kn | Possible spoofing |
 
+## 5a. Scope (solo project)
+This project is done by one person in parallel with a second project, so the guidance's
+2–3 person scope is reduced. Core items are committed; stretch items are done only if time allows
+and are otherwise listed as future work in the report.
+
+| | Core (committed) | Stretch (if time allows) | Future work |
+|---|---|---|---|
+| Data | One region (Kattegat box), one day of Danish AIS, Class A vessels | A 2nd day or a NOAA region for comparison | Multi-week data, streaming |
+| Detection | AIS gaps, loitering (DBSCAN), impossible jumps | Course deviation via learned lanes | ML-based anomaly models |
+| Scoring | Weighted score + ranking, 3 threshold settings for confidence | Sensitivity analysis plot | Learned weights |
+| Viewer | Ranked list → map (tracks + anomaly segments) → per-vessel timeline, filters | Hotspot heatmap layer, animated TripsLayer | Export, multi-user |
+| Evaluation | Injected synthetic anomalies (precision/recall), 5 users + SUS, load-time test | Comparison of DBSCAN parameters | Field validation with experts |
+
+User stories US1–US5 are core; US6 is stretch; US7 is future work.
+
 ## 6. Non-functional requirements
 - **Performance:** handles one full day of regional data (millions of rows); map stays responsive.
 - **Accessibility:** colour-blind-safe palette (Okabe–Ito) + different marker shapes per anomaly type.
@@ -61,6 +76,7 @@ Only open public AIS data (Danish Maritime Authority, NOAA MarineCadastre). "Ano
 often loiter for normal reasons. The UI and report will state this clearly.
 
 ## 9. Open questions (answer by end of Week 1)
-- [ ] Which date(s) and region do we use? (default: one Danish daily file, Kattegat box)
-- [ ] Which vessel types do we include? (default: Class A only)
-- [ ] Who are our 5 usability-test users?
+- [ ] Which date and region? Default: one Danish daily file, Kattegat box (lon 9–13, lat 55–58). Chosen date: TODO
+- [x] Which vessel types? Class A only (larger commercial vessels; Class B is mostly leisure boats)
+- [ ] Who are the 5 usability-test users? TODO (classmates briefed on the analyst role)
+- [x] Team: solo project. All roles (data, analysis, viz, evaluation) done by one person.
