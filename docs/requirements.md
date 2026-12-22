@@ -39,7 +39,7 @@ ranks them, and shows *why* each one was flagged.
 ## 5. Anomaly definitions (first draft; thresholds tuned in Week 1 EDA)
 | Anomaly | Rule (v0) | Notes |
 |---|---|---|
-| AIS gap | No message for > **TODO** h while moving before and after, not in port | Pick threshold from the gap histogram |
+| AIS gap | No message for > **2 h** while moving (SOG > 1 kn before the gap), not in port, and **not within 10 km of the region edge** just before or after the gap. Confidence: high > 4 h, medium > 2 h, low > 1 h | From Day 3 EDA: 99.9% of gaps < 5 min; 2 h flags 86 gaps / 62 vessels before cleaning. Longest gap (MMSI 219592000, 21.8 h) was a boundary artefact (0.1 km from edge) |
 | Loitering | SOG < 2 kn within ~500 m for > **TODO** h, away from ports/anchorages | DBSCAN on slow points |
 | Course deviation | Heading change > **TODO**° in < **TODO** min, or long time outside normal lanes | Lanes learned via DBSCAN |
 | Impossible jump (bonus) | Implied speed between points > 50 kn | Possible spoofing |
@@ -76,7 +76,7 @@ Only open public AIS data (Danish Maritime Authority, NOAA MarineCadastre). "Ano
 often loiter for normal reasons. The UI and report will state this clearly.
 
 ## 9. Open questions (answer by end of Week 1)
-- [ ] Which date and region? Default: one Danish daily file, Kattegat box (lon 9–13, lat 55–58). Chosen date: TODO
+- [x] Which date and region? 13 March 2025 (Thursday), Danish Maritime Authority, Kattegat box (lon 9–13, lat 55–58): 9,899,359 rows, 1,587 vessels
 - [x] Which vessel types? Class A only (larger commercial vessels; Class B is mostly leisure boats)
 - [ ] Who are the 5 usability-test users? TODO (classmates briefed on the analyst role)
 - [x] Team: solo project. All roles (data, analysis, viz, evaluation) done by one person.
